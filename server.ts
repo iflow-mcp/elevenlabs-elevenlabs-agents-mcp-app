@@ -286,7 +286,16 @@ The user can refine everything in the visual UI, so just get them there quickly 
       const html = await fs.readFile(path.join(DIST_DIR, "mcp-app.html"), "utf-8");
       return {
         contents: [
-          { uri: resourceUri, mimeType: RESOURCE_MIME_TYPE, text: html },
+          {
+            uri: resourceUri,
+            mimeType: RESOURCE_MIME_TYPE,
+            text: html,
+            _meta: {
+              ui: {
+                permissions: { microphone: {} },
+              },
+            },
+          },
         ],
       };
     },

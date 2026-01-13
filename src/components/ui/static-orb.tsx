@@ -7,7 +7,7 @@ interface StaticOrbProps {
 }
 
 export function StaticOrb({
-  colors = ["#4A7DBA", "#7BA3D0"],
+  colors = ["#CC785C", "#E8967A"],
   animated = false,
   className,
 }: StaticOrbProps) {
