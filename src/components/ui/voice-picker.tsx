@@ -1,12 +1,8 @@
 import * as React from "react"
 import type { ElevenLabs } from "@elevenlabs/elevenlabs-js"
-import { Check, ChevronsUpDown, Pause, Play } from "lucide-react"
+import { Check, ChevronsUpDown } from "lucide-react"
 
 import { cn } from "@/lib/utils"
-import {
-  AudioPlayerProvider,
-  useAudioPlayer,
-} from "@/components/ui/audio-player"
 import { Button } from "@/components/ui/button"
 import {
   Command,
@@ -17,7 +13,6 @@ import {
   CommandList,
 } from "@/components/ui/command"
 import { Orb } from "@/components/ui/orb"
-import { StaticOrb } from "@/components/ui/static-orb"
 import {
   Popover,
   PopoverContent,
@@ -51,8 +46,7 @@ function VoicePicker({
   const selectedVoice = voices.find((v) => v.voiceId === value)
 
   return (
-    <AudioPlayerProvider>
-      <Popover open={isOpen} onOpenChange={setIsOpen}>
+    <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger asChild>
           <Button
             variant="outline"
@@ -93,8 +87,7 @@ function VoicePicker({
             </CommandList>
           </Command>
         </PopoverContent>
-      </Popover>
-    </AudioPlayerProvider>
+    </Popover>
   )
 }
 
@@ -109,34 +102,6 @@ function VoicePickerItem({
   isSelected,
   onSelect,
 }: VoicePickerItemProps) {
-  const [isHovered, setIsHovered] = React.useState(false)
-  const player = useAudioPlayer()
-
-  const preview = voice.previewUrl
-  const audioItem = React.useMemo(
-    () => (preview ? { id: voice.voiceId!, src: preview, data: voice } : null),
-    [preview, voice]
-  )
-
-  const isPlaying =
-    audioItem && player.isItemActive(audioItem.id) && player.isPlaying
-
-  const handlePreview = React.useCallback(
-    async (e: React.MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
-
-      if (!audioItem) return
-
-      if (isPlaying) {
-        player.pause()
-      } else {
-        player.play(audioItem)
-      }
-    },
-    [audioItem, isPlaying, player]
-  )
-
   return (
     <CommandItem
       value={voice.voiceId!}
@@ -151,27 +116,6 @@ function VoicePickerItem({
       onSelect={onSelect}
       className="flex items-center gap-3"
     >
-      <div
-        className="relative z-10 size-8 shrink-0 cursor-pointer overflow-visible"
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onClick={handlePreview}
-      >
-        <StaticOrb
-          animated={isPlaying}
-          className="pointer-events-none absolute inset-0"
-        />
-        {preview && isHovered && (
-          <div className="pointer-events-none absolute inset-0 flex size-8 shrink-0 items-center justify-center rounded-full bg-black/40 backdrop-blur-sm transition-opacity hover:bg-black/50">
-            {isPlaying ? (
-              <Pause className="size-3 text-white" />
-            ) : (
-              <Play className="size-3 text-white" />
-            )}
-          </div>
-        )}
-      </div>
-
       <div className="flex flex-1 flex-col gap-0.5">
         <span className="font-medium">{voice.name}</span>
         {voice.labels && (

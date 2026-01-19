@@ -13,7 +13,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "description": "MCP App for creating ElevenLabs AI Agents",
+  "description": "MCP App for creating ElevenLabs Agents",
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.31.0",
     "@elevenlabs/react": "^0.13.0",

@@ -55,18 +55,39 @@ function parseToolResult<T>(result: CallToolResult): T | null {
 }
 
 const LANGUAGES = [
+  { code: "ar", name: "Arabic" },
+  { code: "bg", name: "Bulgarian" },
+  { code: "zh", name: "Chinese" },
+  { code: "hr", name: "Croatian" },
+  { code: "cs", name: "Czech" },
+  { code: "da", name: "Danish" },
+  { code: "nl", name: "Dutch" },
   { code: "en", name: "English" },
-  { code: "es", name: "Spanish" },
+  { code: "fil", name: "Filipino" },
+  { code: "fi", name: "Finnish" },
   { code: "fr", name: "French" },
   { code: "de", name: "German" },
+  { code: "el", name: "Greek" },
+  { code: "hi", name: "Hindi" },
+  { code: "hu", name: "Hungarian" },
+  { code: "id", name: "Indonesian" },
   { code: "it", name: "Italian" },
-  { code: "pt", name: "Portuguese" },
-  { code: "pl", name: "Polish" },
   { code: "ja", name: "Japanese" },
   { code: "ko", name: "Korean" },
-  { code: "zh", name: "Chinese" },
-  { code: "hi", name: "Hindi" },
-  { code: "ar", name: "Arabic" },
+  { code: "ms", name: "Malay" },
+  { code: "no", name: "Norwegian" },
+  { code: "pl", name: "Polish" },
+  { code: "pt-br", name: "Portuguese (Brazil)" },
+  { code: "pt", name: "Portuguese" },
+  { code: "ro", name: "Romanian" },
+  { code: "ru", name: "Russian" },
+  { code: "sk", name: "Slovak" },
+  { code: "es", name: "Spanish" },
+  { code: "sv", name: "Swedish" },
+  { code: "ta", name: "Tamil" },
+  { code: "tr", name: "Turkish" },
+  { code: "uk", name: "Ukrainian" },
+  { code: "vi", name: "Vietnamese" },
 ];
 
 function ConversationView({
@@ -530,7 +551,7 @@ function AgentCreatorApp() {
   return (
     <div className="w-full max-w-md mx-auto p-4">
       <div className="text-center mb-6">
-        <div className="w-16 h-16 mx-auto mb-4">
+        <div className="w-24 h-24 mx-auto mb-4">
           <Orb agentState="thinking" className="w-full h-full" />
         </div>
         <h1 className="text-xl font-semibold">{isEditMode ? "Edit ElevenLabs Agent" : "Create ElevenLabs Agent"}</h1>

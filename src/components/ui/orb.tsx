@@ -21,7 +21,7 @@ type OrbProps = {
 }
 
 export function Orb({
-  colors = ["#E8967A", "#CC785C"],
+  colors = ["#8B4332", "#CC785C"],
   colorsRef,
   resizeDebounce = 100,
   seed,
@@ -376,8 +376,8 @@ bool drawOval(vec2 polarUv, vec2 polarCenter, float a, float b, bool reverseGrad
 
     if (edge > 0.0) {
         float gradient = reverseGradient ? (1.0 - (p.x / a + 1.0) / 2.0) : ((p.x / a + 1.0) / 2.0);
-        gradient = mix(0.5, gradient, 0.1);
-        color = vec4(vec3(gradient), 0.85 * edge);
+        gradient = mix(0.5, gradient, 0.08);
+        color = vec4(vec3(gradient), 0.65 * edge);
         return true;
     }
     return false;
@@ -472,8 +472,8 @@ void main() {
     );
 
     // Add noise to the angle for a flow-like distortion
-    float noise = flow(decomposed, radius * 0.03 - uAnimation * 0.2) - 0.5;
-    theta += noise * mix(0.08, 0.25, uOutputVolume);
+    float noise = flow(decomposed, radius * 0.03 - uAnimation * 0.15) - 0.5;
+    theta += noise * mix(0.04, 0.15, uOutputVolume);
 
     // Initialize the base color to white
     vec4 color = vec4(1.0, 1.0, 1.0, 1.0);
@@ -521,10 +521,10 @@ void main() {
     float ringRadius2 = smoothRing(decomposed, uTime * 0.1);
 
     // Adjust rings based on input volume
-    float inputRadius1 = radius + uInputVolume * 0.2;
-    float inputRadius2 = radius + uInputVolume * 0.15;
-    float opacity1 = mix(0.2, 0.6, uInputVolume);
-    float opacity2 = mix(0.15, 0.45, uInputVolume);
+    float inputRadius1 = radius + uInputVolume * 0.15;
+    float inputRadius2 = radius + uInputVolume * 0.1;
+    float opacity1 = mix(0.12, 0.4, uInputVolume);
+    float opacity2 = mix(0.1, 0.3, uInputVolume);
 
     // Blend both rings
     float ringAlpha1 = (inputRadius2 >= ringRadius1) ? opacity1 : 0.0;
@@ -545,6 +545,10 @@ void main() {
     // Convert grayscale color to the color ramp
     float luminance = mix(color.r, 1.0 - color.r, uInverted);
     color.rgb = colorRamp(luminance, color1, color2, color3, color4);
+
+    // Reduce saturation in the center for a softer look
+    float centerFade = smoothstep(0.0, 0.5, radius);
+    color.rgb = mix(vec3(1.0), color.rgb, 0.4 + 0.6 * centerFade);
 
     // Apply fade-in opacity
     color.a *= uOpacity;
