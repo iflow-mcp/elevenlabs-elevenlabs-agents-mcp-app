@@ -1,12 +1,11 @@
 /**
- * ElevenLabs Agent Creator - MCP App for creating and conversing with ElevenLabs AI Agents
+ * ElevenLabs Agent Creator - MCP App for creating ElevenLabs AI Agents
  */
 import type { App } from "@modelcontextprotocol/ext-apps";
 import { useApp } from "@modelcontextprotocol/ext-apps/react";
 import type { CallToolResult } from "@modelcontextprotocol/sdk/types.js";
-import { StrictMode, useState, useCallback, useEffect, useRef } from "react";
+import { StrictMode, useState, useCallback, useEffect } from "react";
 import { createRoot } from "react-dom/client";
-import { useConversation } from "@elevenlabs/react";
 import { Orb } from "@/components/ui/orb";
 import { VoicePicker } from "@/components/ui/voice-picker";
 import type { ElevenLabs } from "@elevenlabs/elevenlabs-js";
@@ -90,170 +89,6 @@ const LANGUAGES = [
   { code: "vi", name: "Vietnamese" },
 ];
 
-function ConversationView({
-  agentId,
-  agentName,
-  onBack
-}: {
-  agentId: string;
-  agentName: string;
-  onBack: () => void;
-}) {
-  const [error, setError] = useState<string | null>(null);
-  const [permissionGranted, setPermissionGranted] = useState(false);
-  const inputVolumeRef = useRef(0);
-  const outputVolumeRef = useRef(0);
-
-  const conversation = useConversation({
-    onConnect: () => {
-      console.log("Connected to agent");
-      setError(null);
-    },
-    onDisconnect: () => {
-      console.log("Disconnected from agent");
-    },
-    onError: (err: string) => {
-      console.error("Conversation error:", err);
-      setError(err || "Connection error");
-    },
-    onModeChange: (mode: { mode: string }) => {
-      console.log("Mode changed:", mode);
-    },
-  });
-
-  // Update volume refs for orb animation
-  useEffect(() => {
-    let animationId: number;
-    const updateVolumes = () => {
-      if (conversation.status === "connected") {
-        inputVolumeRef.current = conversation.getInputVolume() || 0;
-        outputVolumeRef.current = conversation.getOutputVolume() || 0;
-      }
-      animationId = requestAnimationFrame(updateVolumes);
-    };
-
-    if (conversation.status === "connected") {
-      animationId = requestAnimationFrame(updateVolumes);
-    }
-
-    return () => {
-      if (animationId) cancelAnimationFrame(animationId);
-    };
-  }, [conversation.status]);
-
-  const requestPermission = async () => {
-    try {
-      await navigator.mediaDevices.getUserMedia({ audio: true });
-      setPermissionGranted(true);
-      setError(null);
-    } catch (err) {
-      if (err instanceof Error && err.name === "NotAllowedError") {
-        setError("Microphone access is blocked. Claude Desktop does not currently support microphone access in MCP apps.");
-      } else {
-        setError("Microphone access is required for voice conversation");
-      }
-    }
-  };
-
-  const startConversation = async () => {
-    if (!permissionGranted) {
-      await requestPermission();
-    }
-
-    try {
-      await conversation.startSession({ agentId, connectionType: "webrtc" });
-    } catch (err) {
-      const message = err instanceof Error ? err.message : "Failed to start conversation";
-      setError(message);
-    }
-  };
-
-  const endConversation = async () => {
-    try {
-      await conversation.endSession();
-    } catch (err) {
-      console.error("Error ending conversation:", err);
-    }
-  };
-
-  const isConnected = conversation.status === "connected";
-  const isSpeaking = conversation.isSpeaking;
-
-  return (
-    <div className="w-full max-w-md mx-auto p-4 flex flex-col items-center min-h-[500px]">
-      <div className="w-full flex items-center justify-between mb-8">
-        <button
-          onClick={onBack}
-          className="flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <span>←</span>
-          <span>Back</span>
-        </button>
-        <h2 className="text-lg font-semibold">{agentName}</h2>
-        <div className="w-12" />
-      </div>
-
-      <div className="flex-1 flex flex-col items-center justify-center gap-8">
-        <div className="w-48 h-48 relative">
-          <Orb
-            agentState={isConnected ? (isSpeaking ? "talking" : "listening") : null}
-            volumeMode="manual"
-            getInputVolume={() => inputVolumeRef.current}
-            getOutputVolume={() => outputVolumeRef.current}
-            className="w-full h-full"
-          />
-        </div>
-
-        <div className="text-center">
-          {isConnected ? (
-            <p className="text-sm text-muted-foreground">
-              {isSpeaking ? "Agent is speaking..." : "Listening..."}
-            </p>
-          ) : (
-            <p className="text-sm text-muted-foreground">
-              Ready to start voice conversation
-            </p>
-          )}
-        </div>
-
-        {error && (
-          <div className="flex items-center gap-2 p-3 bg-destructive/10 border border-destructive/20 rounded-lg text-sm text-destructive max-w-xs text-center">
-            <span>{error}</span>
-          </div>
-        )}
-      </div>
-
-      <div className="w-full mt-8">
-        {!isConnected ? (
-          <button
-            onClick={startConversation}
-            className="w-full py-3 px-4 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
-          >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z" />
-              <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-              <line x1="12" y1="19" x2="12" y2="23" />
-              <line x1="8" y1="23" x2="16" y2="23" />
-            </svg>
-            Start Conversation
-          </button>
-        ) : (
-          <button
-            onClick={endConversation}
-            className="w-full py-3 px-4 bg-destructive text-white rounded-lg text-sm font-medium hover:bg-destructive/90 transition-colors"
-          >
-            End Conversation
-          </button>
-        )}
-      </div>
-
-      <p className="text-xs text-muted-foreground mt-4 text-center">
-        Agent ID: <code className="bg-secondary px-1 rounded">{agentId}</code>
-      </p>
-    </div>
-  );
-}
-
 // Main App
 function AgentCreatorApp() {
   const [toolInput, setToolInput] = useState<ToolInput | null>(null);
@@ -277,7 +112,6 @@ function AgentCreatorApp() {
   const [isEditMode, setIsEditMode] = useState(false);
   const [editAgentId, setEditAgentId] = useState<string | null>(null);
   const [appInstance, setAppInstance] = useState<App | null>(null);
-  const [showConversation, setShowConversation] = useState(false);
 
   const { app, error: appError } = useApp({
     appInfo: IMPLEMENTATION,
@@ -486,18 +320,6 @@ function AgentCreatorApp() {
     );
   }
 
-  // Show conversation view if agent was created and user wants to talk
-  if (showConversation && createdAgent) {
-    return (
-      <ConversationView
-        agentId={createdAgent.agentId}
-        agentName={createdAgent.name}
-        onBack={() => setShowConversation(false)}
-      />
-    );
-  }
-
-  // Show success state with option to start conversation
   if (createdAgent) {
     return (
       <div className="w-full max-w-md mx-auto p-4">
@@ -519,8 +341,10 @@ function AgentCreatorApp() {
         </div>
 
         <div className="space-y-3">
-          <button
-            onClick={() => setShowConversation(true)}
+          <a
+            href={`https://elevenlabs.io/app/talk-to?agent_id=${createdAgent.agentId}`}
+            target="_blank"
+            rel="noopener noreferrer"
             className="w-full py-3 px-4 bg-primary text-primary-foreground rounded-lg text-sm font-medium hover:bg-primary/90 transition-colors flex items-center justify-center gap-2"
           >
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -529,8 +353,31 @@ function AgentCreatorApp() {
               <line x1="12" y1="19" x2="12" y2="23" />
               <line x1="8" y1="23" x2="16" y2="23" />
             </svg>
-            Start Voice Conversation
-          </button>
+            Test Your Agent
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+
+          <a
+            href={`https://elevenlabs.io/app/conversational-ai/${createdAgent.agentId}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full py-3 px-4 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium hover:bg-secondary/80 transition-colors flex items-center justify-center gap-2"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
+            </svg>
+            Edit in ElevenLabs
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
 
           <button
             onClick={() => {
@@ -539,7 +386,7 @@ function AgentCreatorApp() {
                 setConfig((prev) => ({ ...prev, name: "" }));
               }
             }}
-            className="w-full py-3 px-4 bg-secondary text-secondary-foreground rounded-lg text-sm font-medium hover:bg-secondary/80 transition-colors"
+            className="w-full py-3 px-4 border border-border text-foreground rounded-lg text-sm font-medium hover:bg-secondary/50 transition-colors"
           >
             {isEditMode ? "Continue Editing" : "Create Another Agent"}
           </button>
