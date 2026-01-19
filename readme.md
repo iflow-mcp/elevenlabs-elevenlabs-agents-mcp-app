@@ -1,7 +1,14 @@
-To set up this mcp-app use the claude.ai desktop app and in developer extensions you will see a "Local MCP servers" option 
+# ElevenLabs Agent Creator MCP
 
-This will require you to add the following to your claude_desktop_config.json
+Create and manage ElevenLabs Agents directly from Claude Desktop.
 
+## Setup
+
+1. Open the Claude Desktop app
+2. Go to **Settings → Developer → Local MCP Servers**
+3. Add the following to your `claude_desktop_config.json`:
+
+```json
 {
   "mcpServers": {
     "ElevenLabs Agent Creator": {
@@ -12,11 +19,15 @@ This will require you to add the following to your claude_desktop_config.json
         "--stdio"
       ],
       "env": {
-        "ELEVENLABS_API_KEY": "foo"
+        "ELEVENLABS_API_KEY": "your-api-key"
       }
     }
   }
 }
+```
+
+4. Replace `your/path/to/cloned/repo` with the actual path to this repository
+5. Replace `your-api-key` with your [ElevenLabs API key](https://elevenlabs.io/app/settings/api-keys)
 
 <details>
   <summary>Asking claude for help creating an agent</summary>
