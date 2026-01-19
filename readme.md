@@ -8,7 +8,7 @@ This will require you to add the following to your claude_desktop_config.json
       "command": "npx",
       "args": [
         "tsx",
-        "/Users/angelogiacco/Documents/Code/elevenlabs-mcp-agent-creator/server.ts",
+        "your/path/to/cloned/repo",
         "--stdio"
       ],
       "env": {
