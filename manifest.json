@@ -1,0 +1,54 @@
+{
+  "manifest_version": "0.3",
+  "name": "elevenlabs-agent-creator",
+  "display_name": "ElevenLabs Agent Creator",
+  "version": "1.0.0",
+  "description": "Create and manage ElevenLabs Agents with an interactive UI. Build conversational AI agents with custom voices, personalities, and behaviors.",
+  "author": {
+    "name": "Angelo Giacco",
+    "url": "https://github.com/angelogiacco"
+  },
+  "homepage": "https://github.com/angelogiacco/elevenlabs-mcp-agent-creator",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js", "--stdio"],
+      "env": {
+        "ELEVENLABS_API_KEY": "${user_config.api_key}"
+      }
+    }
+  },
+  "user_config": {
+    "api_key": {
+      "type": "string",
+      "title": "ElevenLabs API Key",
+      "description": "Your ElevenLabs API key from https://elevenlabs.io/app/settings/api-keys",
+      "required": true
+    }
+  },
+  "tools": [
+    {
+      "name": "show_agent_creator",
+      "description": "Opens the ElevenLabs Agent Creator UI for creating or editing AI agents with an interactive form"
+    },
+    {
+      "name": "create_agent",
+      "description": "Programmatically creates a new ElevenLabs AI Agent with specified configuration"
+    },
+    {
+      "name": "get_agent_config",
+      "description": "Retrieves the configuration of an existing ElevenLabs agent by ID"
+    },
+    {
+      "name": "update_agent",
+      "description": "Updates an existing agent's name, prompt, voice, or other settings"
+    },
+    {
+      "name": "search_voices",
+      "description": "Searches available ElevenLabs voices by name"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# Development files
+*.ts
+!*.d.ts
+src/
+.env
+.env.*
+
+# Build tooling
+vite.config.ts
+tsconfig.json
+components.json
+tailwind.config.*
+
+# Development dependencies
+node_modules/.cache
+
+# Git
+.git
+.gitignore
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Test files
+*.test.js
+*.spec.js
+__tests__/
+tests/
+
+# Docs (not needed in bundle)
+*.md
+!node_modules/**/*.md

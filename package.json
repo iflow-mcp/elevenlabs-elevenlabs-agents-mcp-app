@@ -5,13 +5,16 @@
   "type": "module",
   "scripts": {
     "build": "cross-env INPUT=mcp-app.html vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --outfile=server/index.js --packages=external",
+    "build:mcpb": "npm run build && npm run build:server",
+    "pack:mcpb": "npm run build:mcpb && npx mcpb pack",
     "watch": "cross-env INPUT=mcp-app.html vite build --watch",
     "serve": "bun server.ts",
     "start": "cross-env NODE_ENV=development bun run build && bun run serve",
     "dev": "cross-env NODE_ENV=development concurrently 'bun run watch' 'bun run serve'"
   },
   "keywords": [],
-  "author": "",
+  "author": "Angelo Giacco",
   "license": "ISC",
   "description": "MCP App for creating ElevenLabs Agents",
   "dependencies": {
@@ -41,6 +44,7 @@
     "zod": "^4.3.5"
   },
   "devDependencies": {
+    "@anthropic-ai/mcpb": "^2.1.2",
     "@types/cors": "^2.8.19",
     "@types/express": "^5.0.0",
     "@types/node": "^22.0.0",
@@ -50,6 +54,7 @@
     "concurrently": "^9.2.1",
     "cors": "^2.8.5",
     "cross-env": "^10.1.0",
+    "esbuild": "^0.24.2",
     "express": "^5.1.0",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
