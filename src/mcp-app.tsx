@@ -1,5 +1,5 @@
 /**
- * ElevenLabs Agent Creator - MCP App for creating ElevenLabs AI Agents
+ * ElevenLabs Agents MCP App - MCP App for creating ElevenLabs Agents
  */
 import type { App } from "@modelcontextprotocol/ext-apps";
 import { useApp } from "@modelcontextprotocol/ext-apps/react";
@@ -10,7 +10,7 @@ import { Orb } from "@/components/ui/orb";
 import { VoicePicker } from "@/components/ui/voice-picker";
 import type { ElevenLabs } from "@elevenlabs/elevenlabs-js";
 
-const IMPLEMENTATION = { name: "ElevenLabs Agent Creator", version: "1.0.0" };
+const IMPLEMENTATION = { name: "ElevenLabs Agents MCP App", version: "1.0.0" };
 
 interface AgentConfig {
   name: string;

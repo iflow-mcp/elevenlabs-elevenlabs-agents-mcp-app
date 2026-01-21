@@ -1,4 +1,4 @@
-# ElevenLabs Agent Creator MCP
+# ElevenLabs Agents MCP App
 
 Create and manage ElevenLabs Agents directly from Claude Desktop.
 
@@ -11,7 +11,7 @@ Create and manage ElevenLabs Agents directly from Claude Desktop.
 ```json
 {
   "mcpServers": {
-    "ElevenLabs Agent Creator": {
+    "ElevenLabs Agents MCP App": {
       "command": "npx",
       "args": [
         "tsx",

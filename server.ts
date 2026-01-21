@@ -25,7 +25,7 @@ function getClient(): ElevenLabsClient {
 
 function createServer(): McpServer {
   const server = new McpServer({
-    name: "ElevenLabs Agent Creator",
+    name: "ElevenLabs Agents MCP App",
     version: "1.0.0",
   });
 
@@ -43,7 +43,7 @@ function createServer(): McpServer {
     "show_agent_creator",
     {
       title: "Create Agent",
-      description: `Opens the ElevenLabs Agent Creator UI.
+      description: `Opens the ElevenLabs Agents MCP App.
 
 IMPORTANT: Call this tool IMMEDIATELY when the user wants to create or edit an AI agent. Do NOT ask clarifying questions first - the UI has a form for all configuration options.
 

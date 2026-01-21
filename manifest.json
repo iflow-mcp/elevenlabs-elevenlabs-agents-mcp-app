@@ -32,11 +32,11 @@
   "tools": [
     {
       "name": "show_agent_creator",
-      "description": "Opens the ElevenLabs Agent Creator UI for creating or editing AI agents with an interactive form"
+      "description": "Opens the ElevenLabs Agent MCP App for creating or editing AI agents with an interactive form"
     },
     {
       "name": "create_agent",
-      "description": "Programmatically creates a new ElevenLabs AI Agent with specified configuration"
+      "description": "Programmatically creates a new ElevenLabs Agent with specified configuration"
     },
     {
       "name": "get_agent_config",
