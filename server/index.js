@@ -72,9 +72,15 @@ async function startStreamableHttpServer(createServer2) {
 import { z } from "zod";
 import { ElevenLabsClient } from "elevenlabs";
 var DIST_DIR = path.join(import.meta.dirname, "dist");
-var client = new ElevenLabsClient({
-  apiKey: process.env.ELEVENLABS_API_KEY
-});
+var _client = null;
+function getClient() {
+  if (!_client) {
+    _client = new ElevenLabsClient({
+      apiKey: process.env.ELEVENLABS_API_KEY
+    });
+  }
+  return _client;
+}
 function createServer() {
   const server = new McpServer({
     name: "ElevenLabs Agent Creator",
@@ -125,7 +131,7 @@ The user can refine everything in the visual UI, so just get them there quickly 
     },
     async (args) => {
       try {
-        const response = await client.conversationalAi.createAgent({
+        const response = await getClient().conversationalAi.createAgent({
           conversation_config: {
             agent: {
               language: args.language,
@@ -174,7 +180,7 @@ The user can refine everything in the visual UI, so just get them there quickly 
     },
     async (args) => {
       try {
-        const agent = await client.conversationalAi.getAgent(args.agent_id);
+        const agent = await getClient().conversationalAi.getAgent(args.agent_id);
         const config = {
           agent_id: args.agent_id,
           name: agent.name
@@ -249,7 +255,7 @@ The user can refine everything in the visual UI, so just get them there quickly 
         if (args.similarity_boost !== void 0) ttsUpdates.similarity_boost = args.similarity_boost;
         if (Object.keys(ttsUpdates).length > 0) convUpdates.tts = ttsUpdates;
         if (Object.keys(convUpdates).length > 0) updateConfig.conversation_config = convUpdates;
-        await client.conversationalAi.updateAgent(args.agent_id, updateConfig);
+        await getClient().conversationalAi.updateAgent(args.agent_id, updateConfig);
         return {
           content: [{
             type: "text",
@@ -279,7 +285,7 @@ The user can refine everything in the visual UI, so just get them there quickly 
     },
     async (args) => {
       try {
-        const response = await client.voices.getAll();
+        const response = await getClient().voices.getAll();
         let voices = response.voices.map((v) => ({
           voiceId: v.voice_id,
           name: v.name,
