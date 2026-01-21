@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "cross-env INPUT=mcp-app.html vite build",
-    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --outfile=server/index.js --packages=external",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --outfile=server/index.js --external:@modelcontextprotocol/sdk --external:elevenlabs --external:zod --external:cors --external:express",
     "build:mcpb": "npm run build && npm run build:server",
     "pack:mcpb": "npm run build:mcpb && npx mcpb pack",
     "watch": "cross-env INPUT=mcp-app.html vite build --watch",

@@ -1,4 +1,5 @@
 dist/
+server/
 node_modules
 *.mcpb
 .DS_Store

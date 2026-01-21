@@ -1,7 +1,7 @@
 {
   "manifest_version": "0.3",
-  "name": "elevenlabs-agent-creator",
-  "display_name": "ElevenLabs Agent Creator",
+  "name": "elevenlabs-agents-mcp-app",
+  "display_name": "ElevenLabs Agents MCP App",
   "version": "1.0.0",
   "description": "Create and manage ElevenLabs Agents with an interactive UI. Build conversational AI agents with custom voices, personalities, and behaviors.",
   "author": {

@@ -6,8 +6,11 @@ import { registerAppTool, registerAppResource, RESOURCE_MIME_TYPE, RESOURCE_URI_
 import { startServer } from "./src/server-utils.js";
 import { z } from "zod";
 import { ElevenLabsClient } from "elevenlabs";
+import { fileURLToPath } from "node:url";
 
-const DIST_DIR = path.join(import.meta.dirname, "dist");
+// When bundled, server/index.js is in server/, so dist is at ../dist
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const DIST_DIR = path.join(__dirname, "..", "dist");
 
 // Lazy initialization to allow env var to be set by MCPB runtime
 let _client: ElevenLabsClient | null = null;

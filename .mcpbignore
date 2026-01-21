@@ -1,7 +1,8 @@
 # Development files
 *.ts
 !*.d.ts
-src/
+!node_modules/**/*.ts
+/src/
 .env
 .env.*
 
