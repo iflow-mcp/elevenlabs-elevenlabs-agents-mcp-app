@@ -10,6 +10,9 @@
   },
   "homepage": "https://github.com/angelogiacco/elevenlabs-mcp-agent-creator",
   "icon": "icon.png",
+  "privacy_policies": [
+    "https://elevenlabs.io/privacy"
+  ],
   "server": {
     "type": "node",
     "entry_point": "server/index.js",

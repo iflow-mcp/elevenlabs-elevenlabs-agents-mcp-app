@@ -12,8 +12,67 @@ tsconfig.json
 components.json
 tailwind.config.*
 
-# Development dependencies
+# Development dependencies and build tools
 node_modules/.cache
+node_modules/.bin
+node_modules/vite
+node_modules/@vitejs
+node_modules/esbuild
+node_modules/@esbuild
+node_modules/typescript
+node_modules/tsx
+node_modules/concurrently
+node_modules/cross-env
+node_modules/@anthropic-ai
+node_modules/vite-plugin-singlefile
+node_modules/@types
+node_modules/bun-types
+node_modules/@oven
+node_modules/@babel
+node_modules/rollup
+node_modules/@rollup
+node_modules/lightningcss*
+node_modules/@tailwindcss
+node_modules/tailwindcss
+node_modules/browserslist
+node_modules/caniuse-lite
+
+# Frontend packages (already bundled into dist/mcp-app.html)
+node_modules/react
+node_modules/react-dom
+node_modules/three
+node_modules/three-stdlib
+node_modules/@react-three
+node_modules/lucide-react
+node_modules/stats-gl
+node_modules/@dimforge
+node_modules/@mediapipe
+node_modules/hls.js
+node_modules/@radix-ui
+node_modules/cmdk
+node_modules/class-variance-authority
+node_modules/clsx
+node_modules/tailwind-merge
+node_modules/@floating-ui
+node_modules/scheduler
+node_modules/@elevenlabs
+node_modules/@livekit
+node_modules/livekit-client
+node_modules/webrtc-adapter
+node_modules/rxjs
+node_modules/zustand
+node_modules/maath
+node_modules/suspend-react
+node_modules/its-fine
+node_modules/detect-gpu
+node_modules/potpack
+node_modules/troika-three-text
+node_modules/troika-worker-utils
+node_modules/webgl-sdf-generator
+node_modules/bidi-js
+node_modules/camera-controls
+node_modules/meshline
+node_modules/glsl-noise
 
 # Git
 .git
@@ -36,5 +95,5 @@ __tests__/
 tests/
 
 # Docs (not needed in bundle)
-*.md
+!README.md
 !node_modules/**/*.md

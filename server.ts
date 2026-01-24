@@ -53,6 +53,11 @@ If the user provided any details about what they want (name, purpose, personalit
 
 The user can refine everything in the visual UI, so just get them there quickly with whatever context they gave.`,
       inputSchema: showAgentCreatorInputSchema,
+      annotations: {
+        readOnlyHint: true,
+        destructiveHint: false,
+        idempotentHint: true,
+      },
       _meta: { [RESOURCE_URI_META_KEY]: resourceUri },
     },
     async (args: z.infer<typeof showAgentCreatorInputSchema>): Promise<CallToolResult> => {
@@ -78,6 +83,11 @@ The user can refine everything in the visual UI, so just get them there quickly 
       temperature: z.number().min(0).max(1).default(0.7).describe("LLM temperature"),
       stability: z.number().min(0).max(1).default(0.5).describe("Voice stability"),
       similarity_boost: z.number().min(0).max(1).default(0.75).describe("Voice similarity boost"),
+    },
+    {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: false,
     },
     async (args): Promise<CallToolResult> => {
       try {
@@ -130,6 +140,11 @@ The user can refine everything in the visual UI, so just get them there quickly 
     "Retrieves the configuration of an existing ElevenLabs AI Agent for editing.",
     {
       agent_id: z.string().describe("The ID of the agent to retrieve"),
+    },
+    {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
     },
     async (args): Promise<CallToolResult> => {
       try {
@@ -197,6 +212,11 @@ The user can refine everything in the visual UI, so just get them there quickly 
       stability: z.number().min(0).max(1).optional().describe("New voice stability"),
       similarity_boost: z.number().min(0).max(1).optional().describe("New voice similarity boost"),
     },
+    {
+      readOnlyHint: false,
+      destructiveHint: false,
+      idempotentHint: true,
+    },
     async (args): Promise<CallToolResult> => {
       try {
         const updateConfig: Record<string, unknown> = {};
@@ -253,6 +273,11 @@ The user can refine everything in the visual UI, so just get them there quickly 
     "Searches available ElevenLabs voices.",
     {
       search: z.string().default("").describe("Search query for voices"),
+    },
+    {
+      readOnlyHint: true,
+      destructiveHint: false,
+      idempotentHint: true,
     },
     async (args): Promise<CallToolResult> => {
       try {
