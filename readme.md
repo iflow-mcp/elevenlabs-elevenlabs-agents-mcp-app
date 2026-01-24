@@ -130,7 +130,7 @@ This MCP app connects to the ElevenLabs API. Your API key and agent configuratio
 
 ## License
 
-ISC License - see [LICENSE](LICENSE) for details.
+MIT License - see [LICENSE](LICENSE) for details.
 
 ## Screenshots
 

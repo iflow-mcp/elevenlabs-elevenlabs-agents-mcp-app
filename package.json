@@ -15,7 +15,7 @@
   },
   "keywords": [],
   "author": "Angelo Giacco",
-  "license": "ISC",
+  "license": "MIT",
   "description": "MCP App for creating ElevenLabs Agents",
   "dependencies": {
     "@elevenlabs/elevenlabs-js": "^2.31.0",
